@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Split it fairly – fair splits for shared living</title>
+<meta name="claude:search" content="Split it fairly is an expense-splitting app for students in shared flats, hostels and group trips. Add expenses with equal, exact, percentage or share-based splits, attach a receipt photo, see who owes whom, and use the settle-up engine to clear all debts with the fewest payments. Also send friendly reminders. Similar to Splitwise.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f5f9;--sf:#fff;--ink:#141c2b;--mut:#5d6779;--ln:#dde2ec;--ac:#3a4fe0;--acx:#fff;--pos:#0b8a63;--neg:#cf3b55;--soft:#e8ecfb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--sf:#171e30;--ink:#eef1f8;--mut:#9aa5ba;--ln:#2a3350;--ac:#8c9bff;--acx:#0e1320;--pos:#3ddba8;--neg:#ff7a93;--soft:#222b4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--sf:#171e30;--ink:#eef1f8;--mut:#9aa5ba;--ln:#2a3350;--ac:#8c9bff;--acx:#0e1320;--pos:#3ddba8;--neg:#ff7a93;--soft:#222b4a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:16px}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:600 15px inherit;font-family:inherit;padding:10px 4px;border-radius:9px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px #0002}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:9px;padding:9px 10px}
+input:focus,select:focus,button:focus-visible,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:0 0 auto}
+.btn{border:0;background:var(--ac);color:var(--acx);font:600 15px inherit;font-family:inherit;padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn.g{background:var(--soft);color:var(--ink)}.btn.s{padding:6px 11px;font-size:13px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:70px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:8px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut);font-size:13px}
+.bal{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.bal:last-child{border:0}
+.amt{font-weight:800;font-variant-numeric:tabular-nums}
+.who{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:800;font-size:13px;margin-right:8px;vertical-align:middle}
+.big{background:var(--ac);color:var(--acx);border-radius:16px;padding:18px;margin-bottom:14px}
+.big b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.pay{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--ln)}.pay:last-child{border:0}
+.pay .t{flex:1;min-width:150px}
+.exp{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:flex-start}.exp:last-child{border:0}
+.exp img{width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--ln)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);padding:5px 6px 5px 11px;border-radius:99px;margin:0 6px 6px 0;font-size:14px}
+.chip button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.sp{display:flex;align-items:center;gap:8px;padding:5px 0}.sp span{flex:1}.sp input[type=number]{width:100px;flex:none}.sp input[type=checkbox]{width:20px;height:20px;flex:none}
+.err{color:var(--neg);font-size:14px;min-height:20px;margin-top:6px}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--ln);border-radius:10px;padding:10px;margin:8px 0;font-size:15px}
+.empty{text-align:center;color:var(--mut);padding:18px 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Split it fairly</h1><div class="row fix"><select id="cur" aria-label="Currency" style="width:auto"><option value="AED ">AED</option><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="₹">₹</option></select><button class="btn g s" id="reset">Reset demo</button></div></header>
+<nav role="tablist"><button data-t="bal">Balances</button><button data-t="add">Add expense</button><button data-t="hist">History</button><button data-t="ppl">People</button></nav>
+<main id="v"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S,tab='bal',F,note=null,cur='AED ';
+const demo=()=>({m:[{id:'a',n:'Aisha'},{id:'b',n:'Ben'},{id:'c',n:'Chen'},{id:'d',n:'Dana'}],e:[
+{id:1,d:'Groceries',a:6400,p:'a',sp:{a:1600,b:1600,c:1600,d:1600},t:'Equal',dt:'2 Dec'},
+{id:2,d:'Cab from airport',a:4500,p:'b',sp:{b:2250,c:2250},t:'Partial',dt:'4 Dec'},
+{id:3,d:'Wi-Fi bill',a:3000,p:'c',sp:{a:1000,b:1000,c:500,d:500},t:'Exact',dt:'6 Dec'},
+{id:4,d:'Oat milk (Dana only)',a:900,p:'d',sp:{d:900},t:'Exact',dt:'7 Dec'}],s:[]});
+try{S=JSON.parse(localStorage.getItem('tally'))}catch(e){}
+try{cur=localStorage.getItem('tallycur')||'AED '}catch(e){}
+S=S||demo();
+const save=()=>{try{localStorage.setItem('tally',JSON.stringify(S))}catch(e){}};
+const fmt=c=>(c<0?'−':'')+cur+(Math.abs(c)/100).toFixed(2),nm=id=>(S.m.find(x=>x.id==id)||{n:'?'}).n,av=id=>`<span class="who">${esc(nm(id)[0]||'?')}</span>`;
+// largest-remainder allocation of total cents by weights
+function alloc(total,w){const ids=Object.keys(w),sum=ids.reduce((s,i)=>s+w[i],0);if(!sum)return null;const o={};let used=0;const r=[];
+ids.forEach(i=>{const x=total*w[i]/sum;o[i]=Math.floor(x);used+=o[i];r.push([x-o[i],i])});r.sort((a,b)=>b[0]-a[0]);for(let k=0;k<total-used;k++)o[r[k][1]]++;return o}
+function nets(){const n={};S.m.forEach(m=>n[m.id]=0);S.e.forEach(e=>{n[e.p]+=e.a;for(const i in e.sp)n[i]-=e.sp[i]});S.s.forEach(s=>{n[s.f]+=s.a;n[s.t]-=s.a});return n}
+// settle engine: split into the max number of zero-sum groups (each needs k-1 payments), then match greedily inside each group
+function plan(n){const L=Object.keys(n).filter(i=>n[i]!==0).map(i=>({id:i,v:n[i]}));const N=L.length;if(!N)return[];let groups=[L];
+if(N<=14){const M=1<<N,sum=new Float64Array(M),dp=new Int16Array(M),pv=new Int8Array(M);
+for(let m=1;m<M;m++){const lb=31-Math.clz32(m&-m);sum[m]=sum[m&(m-1)]+L[lb].v}
+for(let m=1;m<M;m++){let best=-1,bi=0;for(let i=0;i<N;i++)if(m>>i&1){const d=dp[m^(1<<i)];if(d>best){best=d;bi=i}}dp[m]=best+(sum[m]===0?1:0);pv[m]=bi}
+let m=M-1;const ord=[];while(m){ord.push(pv[m]);m^=1<<pv[m]}ord.reverse();groups=[];let g=[],s=0;ord.forEach(i=>{g.push(L[i]);s+=L[i].v;if(s===0){groups.push(g);g=[]}});if(g.length)groups.push(g)}
+const out=[];groups.forEach(g=>{const c=g.filter(x=>x.v>0).map(x=>({...x})),d=g.filter(x=>x.v<0).map(x=>({id:x.id,v:-x.v}));
+while(c.length&&d.length){c.sort((a,b)=>b.v-a.v);d.sort((a,b)=>b.v-a.v);const a=Math.min(c[0].v,d[0].v);out.push({f:d[0].id,t:c[0].id,a});c[0].v-=a;d[0].v-=a;if(!c[0].v)c.shift();if(!d[0].v)d.shift()}});return out}
+const naive=()=>{let k=0;const o={};S.e.forEach(e=>{for(const i in e.sp)if(i!=e.p&&e.sp[i])o[i+'>'+e.p]=1});return Object.keys(o).length};
+function view(){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));$('#cur').value=cur;({bal,add,hist,ppl})[tab]()}
+function bal(){const n=nets(),p=plan(n),nv=naive();
+$('#v').innerHTML=`<div class="big"><div>${p.length?'Everyone is square after':'All settled up'}</div><b>${p.length?p.length+(p.length==1?' payment':' payments'):'0 payments'}</b><div style="opacity:.85;margin-top:6px;font-size:14px">${p.length?`Paying each person back directly would mean up to ${Math.max(nv,p.length)} transfers.`:'Nobody owes anybody. Nice.'}</div></div>
+<div class="card"><h2>Who’s up, who’s down</h2>${S.m.map(m=>`<div class="bal"><span>${av(m.id)}${esc(m.n)}</span><span class="amt ${n[m.id]>0?'pos':n[m.id]<0?'neg':''}">${n[m.id]>0?'gets back ':n[m.id]<0?'owes ':''}${fmt(Math.abs(n[m.id]))}</span></div>`).join('')||'<div class="empty">Add people first.</div>'}</div>
+<div class="card"><h2>Settle up</h2>${p.map((x,i)=>`<div class="pay"><div class="t">${av(x.f)}<b>${esc(nm(x.f))}</b> pays <b>${esc(nm(x.t))}</b><div class="amt">${fmt(x.a)}</div></div><button class="btn g s" data-nudge="${i}">Send reminder</button><input type="number" min="0.01" step="0.01" inputmode="decimal" id="pa${i}" value="${(x.a/100).toFixed(2)}" aria-label="Amount ${esc(nm(x.f))} is paying now" style="width:96px;flex:none"><button class="btn s" data-paid="${i}">Record payment</button></div>`).join('')||'<div class="empty">Nothing to settle.</div>'}
+<div class="err" id="perr" role="alert"></div><div class="mut">Paying less than the full amount? Change the number before recording. Whatever is left stays owed and the plan updates.</div><div id="nudge"></div></div>`;
+window._p=p;
+document.querySelectorAll('[data-paid]').forEach(b=>b.onclick=()=>{const i=b.dataset.paid,x=_p[i],c=Math.round(parseFloat($('#pa'+i).value||0)*100);if(!(c>0))return $('#perr').textContent='Enter an amount above zero.';if(c>x.a)return $('#perr').textContent=`That is more than the ${fmt(x.a)} owed. Enter ${fmt(x.a)} or less.`;S.s.push({f:x.f,t:x.t,a:c});save();view()});
+document.querySelectorAll('[data-nudge]').forEach(b=>b.onclick=()=>nudge(+b.dataset.nudge))}
+const TONES={Gentle:(f,t,a)=>`Hey ${f}! Quick one: the flat tab has you at ${a} for ${t}. Whenever you get a chance, no stress. Thanks!`,Funny:(f,t,a)=>`${f}, ${t} fronted the cash and your ${a} is now living rent-free in their head. Evict it? 🏠`,'Direct but kind':(f,t,a)=>`Hi ${f}, please send ${t} ${a} to clear the shared expenses this week. Appreciate it!`};
+function nudge(i,tone='Gentle'){const x=_p[i],m=TONES[tone](nm(x.f),nm(x.t),fmt(x.a));
+$('#nudge').innerHTML=`<div class="msg" id="mtxt">${esc(m)}</div><div class="row"><div class="seg">${Object.keys(TONES).map(k=>`<button aria-pressed="${k==tone}" data-tone="${k}">${k}</button>`).join('')}</div><button class="btn s fix" id="cp">Copy</button></div>`;
+document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>nudge(i,b.dataset.tone));
+$('#cp').onclick=()=>{const r=document.createRange();r.selectNode($('#mtxt'));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy');$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Selected: press copy'}}}
+function add(){if(!S.m.length){$('#v').innerHTML='<div class="card empty">Add people in the People tab first.</div>';return}
+F=F||{mode:'Equal',inc:{},vals:{},img:null};S.m.forEach(m=>{if(!(m.id in F.inc))F.inc[m.id]=true});
+$('#v').innerHTML=`<div class="card"><label for="d" style="margin-top:0">What was it for?</label><input id="d" placeholder="Groceries, cab, electricity…">
+<div class="row"><div><label for="a">Amount (${esc(cur)})</label><input id="a" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label for="p">Paid by</label><select id="p">${S.m.map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('')}</select></div></div>
+<label>How to split</label><div class="seg" id="modes">${['Equal','Exact','Percent','Shares'].map(k=>`<button aria-pressed="${k==F.mode}" data-m="${k}">${k=='Exact'?'Exact amounts':k=='Percent'?'Percent':k=='Shares'?'Shares':'Equally'}</button>`).join('')}</div>
+<div id="spl" style="margin-top:8px"></div><div class="mut" id="hint"></div>
+<label for="rc">Receipt photo (optional)</label><input id="rc" type="file" accept="image/*" capture="environment"><div id="pv" style="margin-top:6px"></div>
+<div class="err" id="err" role="alert"></div><button class="btn" id="go" style="width:100%">Save expense</button></div>`;
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{rd();F.mode=b.dataset.m;add()});
+$('#a').oninput=hint;$('#rc').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);F.img=c.toDataURL('image/jpeg',.6);$('#pv').innerHTML=`<img src="${F.img}" alt="Receipt preview" style="max-height:120px;border-radius:8px"><div class="mut">Attached. Type the total above; automatic text reading isn’t built in.</div>`};im.src=r.result};r.readAsDataURL(f)};
+$('#go').onclick=saveExp;drawSp()}
+function rd(){document.querySelectorAll('.sp').forEach(r=>{const i=r.dataset.i;F.inc[i]=r.querySelector('[type=checkbox]').checked;const v=r.querySelector('[type=number]');if(v)F.vals[F.mode+i]=v.value})}
+function drawSp(){const m=F.mode;$('#spl').innerHTML=S.m.map(x=>`<div class="sp" data-i="${x.id}"><input type="checkbox" aria-label="Include ${esc(x.n)}" ${F.inc[x.id]?'checked':''}><span>${esc(x.n)}</span>${m=='Equal'?'<b class="mut" data-eq></b>':`<input type="number" min="0" step="any" aria-label="${esc(x.n)} ${m}" value="${F.vals[m+x.id]??(m=='Shares'?1:'')}">`}</div>`).join('');
+$('#spl').oninput=$('#spl').onchange=hint;hint()}
+function calc(){const tot=Math.round(parseFloat($('#a').value||0)*100),m=F.mode,w={};let ok=true,msg='';
+document.querySelectorAll('.sp').forEach(r=>{const i=r.dataset.i,c=r.querySelector('[type=checkbox]').checked,v=r.querySelector('[type=number]');if(!c)return;w[i]=m=='Equal'?1:parseFloat(v.value)||0});
+if(!Object.keys(w).length)return{err:'Pick at least one person to share this with.'};
+if(Object.values(w).some(v=>v<0))return{err:'Values cannot be negative.'};
+if(m=='Exact'){const s=Math.round(Object.values(w).reduce((a,b)=>a+b,0)*100);const sp={};for(const i in w)sp[i]=Math.round(w[i]*100);return s==tot?{sp,tot}:{err:`Amounts add up to ${fmt(s)} but the total is ${fmt(tot)} (${fmt(tot-s)} left).`,sp,tot}}
+if(m=='Percent'){const s=Object.values(w).reduce((a,b)=>a+b,0);if(Math.abs(s-100)>.01)return{err:`Percentages add up to ${+s.toFixed(2)}%. They need to reach 100%.`}}
+const sp=alloc(tot,w);return sp?{sp,tot}:{err:'Enter at least one value above zero.'}}
+function hint(){const c=calc(),h=$('#hint');if(!h)return;if(F.mode=='Equal'&&c.sp)document.querySelectorAll('[data-eq]').forEach(e=>{const i=e.parentNode.dataset.i;e.textContent=c.sp[i]!=null?fmt(c.sp[i]):''});else document.querySelectorAll('[data-eq]').forEach(e=>e.textContent='');
+h.innerHTML=c.sp&&F.mode!='Equal'?Object.keys(c.sp).map(i=>esc(nm(i))+' '+fmt(c.sp[i])).join(' · '):'';h.className='mut '+(c.err&&F.mode!='Equal'&&$('#a').value?'neg':'')}
+function saveExp(){rd();const c=calc(),d=$('#d').value.trim();if(!d)return $('#err').textContent='Add a short description.';if(!c.tot||c.tot<=0)return $('#err').textContent='Enter an amount above zero.';
+if(!/^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test($('#a').value))return $('#err').textContent='Use at most 2 decimal places, like 12.50.';
+if(c.tot>100000000)return $('#err').textContent='That amount is too large. The limit is 1,000,000 per expense.';if(c.err)return $('#err').textContent=c.err;
+const t=F.mode=='Equal'?(Object.keys(c.sp).length<S.m.length?'Partial':'Equal'):F.mode;
+S.e.unshift({id:Date.now(),d,a:c.tot,p:$('#p').value,sp:c.sp,t,dt:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),img:F.img});F=null;save();tab='hist';view()}
+function hist(){const all=[...S.e.map(e=>({k:'e',e})),...S.s.map((s,i)=>({k:'s',s,i}))];
+$('#v').innerHTML=`<div class="card"><h2>History</h2>${S.e.map(e=>`<div class="exp">${e.img?`<img src="${e.img}" alt="Receipt for ${esc(e.d)}">`:''}<div style="flex:1"><b>${esc(e.d)}</b><div class="mut">${esc(nm(e.p))} paid · ${esc(e.t)} · ${esc(e.dt)}</div><div class="mut">${Object.keys(e.sp).filter(i=>e.sp[i]).map(i=>esc(nm(i))+' '+fmt(e.sp[i])).join(', ')}</div></div><div style="text-align:right"><div class="amt">${fmt(e.a)}</div><button class="btn g s" data-del="${e.id}" aria-label="Delete ${esc(e.d)}">Delete</button></div></div>`).join('')||'<div class="empty">No expenses yet. Add the first one.</div>'}</div>
+${S.s.length?`<div class="card"><h2>Payments made</h2>${S.s.map((s,i)=>`<div class="bal"><span>${esc(nm(s.f))} paid ${esc(nm(s.t))}<div class="mut">Payment ${i+1}</div></span><span><span class="amt pos">${fmt(s.a)}</span> <button class="btn g s" data-und="${i}">Undo</button></span></div>`).join('')}</div>`:''}`;
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.e=S.e.filter(e=>e.id!=b.dataset.del);save();view()});
+document.querySelectorAll('[data-und]').forEach(b=>b.onclick=()=>{S.s.splice(b.dataset.und,1);save();view()})}
+function ppl(){$('#v').innerHTML=`<div class="card"><h2>People in this group</h2><div>${S.m.map(m=>`<span class="chip">${esc(m.n)}<button data-rm="${m.id}" aria-label="Remove ${esc(m.n)}">×</button></span>`).join('')||'<div class="empty">Nobody yet.</div>'}</div>
+<div class="row" style="margin-top:8px"><input id="nn" placeholder="Name" maxlength="24" aria-label="New person’s name"><button class="btn fix" id="ad">Add</button></div><div class="err" id="err"></div><div class="mut">People who appear in expenses can’t be removed. Settle up first or delete those expenses.</div></div>`;
+const addp=()=>{const n=$('#nn').value.trim();if(!n)return;S.m.push({id:'m'+Date.now(),n});F=null;save();ppl()};$('#ad').onclick=addp;$('#nn').onkeydown=e=>{if(e.key=='Enter')addp()};
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const id=b.dataset.rm;if(S.e.some(e=>e.p==id||id in e.sp)||S.s.some(s=>s.f==id||s.t==id))return $('#err').textContent=nm(id)+' is part of existing expenses, so they can’t be removed yet.';S.m=S.m.filter(m=>m.id!=id);F=null;save();ppl()})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;view()});
+$('#cur').onchange=e=>{cur=e.target.value;try{localStorage.setItem('tallycur',cur)}catch(x){}F=null;view()};
+$('#reset').onclick=()=>{if($('#reset').dataset.s){S=demo();F=null;save();$('#reset').textContent='Reset demo';delete $('#reset').dataset.s;view()}else{$('#reset').textContent='Tap again to confirm';$('#reset').dataset.s=1;setTimeout(()=>{$('#reset').textContent='Reset demo';delete $('#reset').dataset.s},3000)}};
+view();
+</script>
+</body>
+</html>
